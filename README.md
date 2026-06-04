@@ -248,24 +248,6 @@ dispatch, not at the reward step.
 
 ---
 
-## Demo guide (for the 3-5 min video)
-
-The assignment requires the video to show:
-1. A run on at least 2 patients (or scenarios), including one with missing/pending data or a conflict.
-2. A walk-through of a step trace, pointing out a moment where the agent chose to flag/escalate rather than guess.
-3. (If attempting Part 2) the before/after improvement.
-
-Suggested script:
-
-| Time | Action | Files to show |
-|---|---|---|
-| 0:00 | Open the README, show the architecture and tool list. | `README.md`, `src/tools/registry.py` |
-| 0:45 | Show the source PDF preview and the OCR cache. | `patient 2 (1).pdf`, `data/patient_2/all_pages.txt` |
-| 1:15 | Run scenario A live: `python -m src.main run --pdf "patient 2 (1).pdf" --scenario scenario_a_full --run-id demo_a` | terminal |
-| 2:30 | Open the trace and walk through the steps. Highlight a `mark_missing` / `flag_for_clinician` step where the agent did NOT guess. | `outputs/demo_a/trace.md` |
-| 3:15 | Run scenario B (masked pages) — show it correctly marks discharge meds + follow-up missing instead of inventing them. | terminal + `outputs/demo_b/draft.md` |
-| 4:00 | Show Part 2 eval report and per-iteration draft diffs. | `outputs/part2_eval/report.md`, `outputs/part2_eval/iter1_*/edited.md` |
-| 4:30 | Closing: open the README "Safety of the learning loop" section, narrate that lessons are auditable and the no-fabrication guardrail is enforced at tool dispatch, not at the reward step. | `README.md` |
 
 ## Limitations
 
