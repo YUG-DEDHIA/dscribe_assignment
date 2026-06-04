@@ -1,0 +1,17 @@
+.env
+.env.local
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+
+# OCR cache + outputs (keep structure but ignore content)
+data/*/ocr.json
+data/*/all_pages.txt
+outputs/
+
+# rapidocr model cache
+*.onnx

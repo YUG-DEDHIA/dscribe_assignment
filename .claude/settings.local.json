@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import pdfplumber; pdf = pdfplumber.open\\('Discharge_Summary_Agent_TakeHome_Task_Dscribe.pdf'\\); text = '\\\\n'.join\\([p.extract_text\\(\\) or '' for p in pdf.pages]\\); print\\(text\\)\")",
+      "Bash(pip install *)",
+      "Bash(python -c \"import pdfplumber; pdf = pdfplumber.open\\('Discharge_Summary_Agent_TakeHome_Task_Dscribe.pdf'\\); text = '\\\\n\\\\n=== PAGE BREAK ===\\\\n\\\\n'.join\\([p.extract_text\\(\\) or '' for p in pdf.pages]\\); print\\(text\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(dir /b)",
+      "PowerShell($tess = Get-Command tesseract -ErrorAction SilentlyContinue; if \\($tess\\) { Write-Output \"tesseract: $\\($tess.Source\\)\" } else { Write-Output \"tesseract: NOT FOUND\" }; $oll = Get-Command ollama -ErrorAction SilentlyContinue; if \\($oll\\) { Write-Output \"ollama: $\\($oll.Source\\)\" } else { Write-Output \"ollama: NOT FOUND\" }; $py = Get-Command python -ErrorAction SilentlyContinue; if \\($py\\) { Write-Output \"python: $\\($py.Source\\)\"; & python --version } else { Write-Output \"python: NOT FOUND\" })",
+      "Bash(DSCRIBE_LLM=stub python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id smoke_stub)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=llama3.2:3b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id run_a3 --max-steps 35)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id run_a_qwen --max-steps 35)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id run_a_qwen2 --max-steps 40)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id run_a_qwen3 --max-steps 40)",
+      "Bash(python -c \"from src.agent import loop; print\\('OK'\\)\")",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_b_missing --run-id run_b --max-steps 35)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_c_conflict --run-id run_c --max-steps 35 --flaky)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.learning.eval --pdf \"patient 2 \\(1\\).pdf\" --iters 2)",
+      "Bash(tee outputs/part2_eval_log.txt)",
+      "Bash(cat outputs/part2_eval/iter0_scenario_a_full/run_meta.json)",
+      "Bash(ls outputs/part2_eval/)",
+      "PowerShell(Sort FullName)",
+      "Bash(xargs wc -l)",
+      "Bash(python -c \"import PIL; print\\('pillow', PIL.__version__\\); import pypdfium2; import rapidocr_onnxruntime; print\\('OCR stack OK'\\)\")",
+      "Bash(python -c \"from paddleocr import PaddleOCR; print\\('paddleocr OK'\\)\")",
+      "Bash(python -c \"from src.main import build_parser; build_parser\\(\\).parse_args\\(['run','--pdf','x','--run-id','y','--ocr','vl']\\); print\\('CLI OK'\\)\")",
+      "PowerShell($r = Invoke-RestMethod 'http://localhost:11434/api/tags'; $r.models | ForEach-Object { Write-Output \"$\\($_.name\\) $\\([math]::Round\\($_.size / 1GB, 2\\)\\) GB\" }; Write-Output \"---\"; $path1 = 'C:\\\\Users\\\\YUGDED~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Yug-Dedhia-dscribe-assignment\\\\342288c1-59ae-4e25-a6bb-76e64044e257\\\\tasks\\\\bunvg2b6n.output'; Write-Output \"14b log size: $\\(\\(Get-Item $path1 -EA SilentlyContinue\\).Length\\)\"; $path2 = 'C:\\\\Users\\\\YUGDED~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Yug-Dedhia-dscribe-assignment\\\\342288c1-59ae-4e25-a6bb-76e64044e257\\\\tasks\\\\bfq9ex4m1.output'; Write-Output \"vl log size: $\\(\\(Get-Item $path2 -EA SilentlyContinue\\).Length\\)\")",
+      "Bash(timeout 60 python -u -c ' *)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id run_a_gpu --max-steps 50)",
+      "Bash(rm -rf outputs/part2_eval)",
+      "Bash(DSCRIBE_LLM=ollama DSCRIBE_OLLAMA_MODEL=qwen2.5:7b python -m src.learning.eval --pdf \"patient 2 \\(1\\).pdf\" --iters 3 --cache data/patient_2/ocr.json)",
+      "Bash(python -m src.main run --pdf \"patient 2 \\(1\\).pdf\" --scenario scenario_a_full --run-id demoa2)"
+    ]
+  }
+}
